@@ -134,6 +134,7 @@ textarea{min-height:76px;resize:vertical}
 /* Foto */
 .photo{margin:22px 0 0;display:grid;gap:10px}
 .photo img{width:100%;height:auto;border-radius:4px;display:block;box-shadow:0 6px 24px rgba(47,58,70,.12)}
+.photo-top{margin:0 0 28px}
 .closing .names{font-family:var(--f-script);color:var(--blue);font-size:3.2rem;line-height:1;margin-top:18px}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;font-family:var(--f-ui);font-size:.85rem;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -228,6 +229,9 @@ textarea{min-height:76px;resize:vertical}
 
   <section aria-label="Frase">
     <!-- Espacio para la frase: cambiar el texto de abajo -->
+    <figure class="photo photo-top">
+      <img src="foto-final.jpg" alt="Mili y Pablo sonriendo en el campo, en un día de sol" width="2000" height="1500">
+    </figure>
     <p class="quote">Nos casamos y queremos festejarlo con vos.</p>
   </section>
 
@@ -335,11 +339,8 @@ textarea{min-height:76px;resize:vertical}
     </div>
   </section>
 
-  <section class="closing" aria-label="Foto">
+  <section class="closing" aria-label="Cierre">
     <p class="eyebrow">Te esperamos</p>
-    <figure class="photo">
-      <img src="foto-final.jpg" alt="Mili y Pablo sonriendo en el campo, en un día de sol" width="2000" height="1500" loading="lazy">
-    </figure>
     <p class="names">Mili &amp; Pablo</p>
     <svg class="divider" viewBox="0 0 150 30" aria-hidden="true"><use href="#tiny"/></svg>
   </section>
