@@ -5,7 +5,7 @@
  */
 
 // URL pública del sitio (GitHub Pages). Cambiala por la tuya, con la barra final.
-const BASE_URL = 'https://pabloturri.github.io/Casamiento/';
+const BASE_URL = 'https://miliypablo.com.ar/';
 
 const HOJA_INV = 'Invitados';
 const HOJA_CONF = 'Confirmaciones';

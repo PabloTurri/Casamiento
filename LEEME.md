@@ -48,13 +48,13 @@ Completá solo esas dos columnas. Las demás se llenan solas.
 2. El repositorio ya está creado: `PabloTurri/Casamiento`. Tiene que ser **público**. Las Pages gratis requieren que el repo sea público. La lista de invitados no queda expuesta, porque vive en tu planilla y no en el repo.
 3. Tocá **Add file → Upload files** y subí `index.html` y `foto1.jpg`.
 4. En **Settings → Pages**, en "Branch" elegí `main` y la carpeta `/ (root)`. Tocá **Save**.
-5. En uno o dos minutos el sitio queda en `https://pabloturri.github.io/Casamiento/` (la C mayúscula importa).
+5. En uno o dos minutos el sitio queda en `https://miliypablo.com.ar/` (dominio propio, conectado con el archivo `CNAME` y los DNS de Cloudflare). La dirección vieja `https://pabloturri.github.io/Casamiento/` redirige sola al dominio.
 6. La dirección del sitio ya está cargada en `Code.gs` y en `index.html`, no hace falta tocarla.
 
 ## 5. Generar los links y mandarlos
 
 1. En la planilla elegí **Invitación → 2. Generar links de invitados**.
-2. En la columna **Link** queda el link personal de cada grupo, por ejemplo `https://pabloturri.github.io/Casamiento/?i=k7m2qx`.
+2. En la columna **Link** queda el link personal de cada grupo, por ejemplo `https://miliypablo.com.ar/?i=k7m2qx`.
 3. Mandale a cada grupo el suyo. Al abrirlo, ve sus nombres y la cantidad de lugares, y confirma solo por esas personas.
 
 Si agregás invitados más adelante, volvé a usar "2. Generar links". A los que ya tienen clave no se la cambia.
