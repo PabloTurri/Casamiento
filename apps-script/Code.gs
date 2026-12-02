@@ -7,6 +7,9 @@
 // URL pública del sitio (GitHub Pages). Cambiala por la tuya, con la barra final.
 const BASE_URL = 'https://miliypablo.com.ar/';
 
+// Último momento para responder (15 de enero inclusive, hora argentina)
+const FECHA_LIMITE = new Date('2027-01-16T00:00:00-03:00');
+
 const HOJA_INV = 'Invitados';
 const HOJA_CONF = 'Confirmaciones';
 const HOJA_CANC = 'Canciones';
@@ -134,6 +137,7 @@ function doPost(e) {
 function limpiar(s, max) { return String(s || '').replace(/[\r\n]+/g, ' ').trim().slice(0, max); }
 
 function guardarRsvp(d) {
+  if (new Date() >= FECHA_LIMITE) return { ok: false, error: 'plazo_vencido' };
   const f = buscarFila(d.clave);
   if (!f) return { ok: false, error: 'no_encontrada' };
   const integrantes = integrantesDe(f.valores);
