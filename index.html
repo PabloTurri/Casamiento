@@ -293,12 +293,11 @@ textarea{min-height:76px;resize:vertical}
 
   <section id="rsvp" aria-labelledby="rsvp-t">
     <h2 id="rsvp-t">Confirmá tu asistencia</h2>
-    <p class="deadline">Hasta el 20 de enero</p>
+    <p class="deadline">Antes del 15 de enero</p>
 
     <p class="notice" id="rsvp-sin">Para confirmar, abrí el link personal que te mandamos por WhatsApp.</p>
     <p class="muted" id="rsvp-cargando" hidden>Cargando tu invitación…</p>
     <p class="err" id="rsvp-load-err" hidden></p>
-    <p class="notice" id="rsvp-cerrado" hidden></p>
 
     <form id="rsvp-form" novalidate hidden>
       <p class="notice" id="rsvp-previa" hidden></p>
@@ -371,8 +370,6 @@ textarea{min-height:76px;resize:vertical}
    Ver LEEME.md, paso 3. */
 const API_URL = "https://script.google.com/macros/s/AKfycbzLomOdb9vWjM1FYA3ctaAgqiNpckHY2uxhxfzwxhIHVLkO59tPrkwxr0pLl0QOjClzEA/exec";
 const FECHA_CEREMONIA = new Date("2027-02-06T18:30:00-03:00");
-const FECHA_LIMITE = new Date("2027-01-21T00:00:00-03:00"); // se puede responder hasta el 20 de enero inclusive
-const plazoVencido = () => Date.now() >= FECHA_LIMITE;
 // Video de YouTube que suena de fondo (lo que va después de "watch?v=")
 const YOUTUBE_ID = "gZYtes1RO_w"; // Nat King Cole - L-O-V-E
 /* ================================================= */
@@ -496,19 +493,6 @@ function armarFormulario(){
   }
 }
 
-// Pasado el 20 de enero ya no se puede responder: se muestra lo que hayan contestado
-function mostrarCerrado(){
-  const prev = grupo && grupo.respuesta;
-  let txt = "El plazo para confirmar terminó el 20 de enero.";
-  if (prev){
-    const van = prev.personas.filter(p => p.va).map(p => p.nombre);
-    txt += prev.asiste ? " Confirmaron a " + listaNatural(van) + ". ¡Nos vemos el 6 de febrero!" : " Nos avisaron que no van a poder venir. ¡Gracias!";
-  } else txt += " Si necesitás avisarnos algo, escribinos al 249 449-5025.";
-  $("rsvp-cerrado").textContent = txt;
-  $("rsvp-form").hidden = true; $("rsvp-ok").hidden = true;
-  $("rsvp-cerrado").hidden = false;
-}
-
 async function cargarInvitacion(){
   if (!clave) return;
   $("rsvp-sin").hidden = true;
@@ -523,7 +507,6 @@ async function cargarInvitacion(){
     const n = grupo.integrantes.length;
     $("inv-seats").textContent = n === 1 ? "1 lugar reservado" : n + " lugares reservados";
     $("inv-section").hidden = false;
-    if (plazoVencido()){ mostrarCerrado(); return; }
     armarFormulario();
     $("rsvp-form").hidden = false;
   } catch (e) {
@@ -548,7 +531,6 @@ $("rsvp-form").addEventListener("submit", async e => {
   const btn = $("rsvp-btn"); btn.disabled = true; btn.textContent = "Enviando…";
   try {
     const res = await apiPost({ action: "rsvp", clave, asiste, personas, mensaje: $("msg").value.trim() });
-    if (!res.ok && res.error === "plazo_vencido"){ mostrarCerrado(); return; }
     if (!res.ok) throw new Error(res.error);
     grupo.respuesta = res.respuesta;
     const van = personas.filter(p => p.va).map(p => p.nombre);
@@ -561,7 +543,6 @@ $("rsvp-form").addEventListener("submit", async e => {
   } finally { btn.disabled = false; btn.textContent = "Enviar confirmación"; }
 });
 $("rsvp-edit").addEventListener("click", () => {
-  if (plazoVencido()){ mostrarCerrado(); return; }
   armarFormulario(); $("rsvp-ok").hidden = true; $("rsvp-form").hidden = false;
 });
 
