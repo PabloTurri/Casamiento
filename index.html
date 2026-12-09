@@ -497,7 +497,7 @@ function mostrarCerrado(){
   let txt = "El plazo para confirmar terminó el 15 de enero.";
   if (prev){
     const van = prev.personas.filter(p => p.va).map(p => p.nombre);
-    txt += prev.asiste ? " Confirmaron a " + listaNatural(van) + ". ¡Nos vemos el 6 de febrero!" : " Nos avisaron que no van a poder venir. ¡Gracias!";
+    txt += prev.asiste ? (grupo.sinNombres ? " Ya confirmaron." : " Confirmaron a " + listaNatural(van) + ".") + " ¡Nos vemos el 6 de febrero!" : " Nos avisaron que no van a poder venir. ¡Gracias!";
   } else txt += " Si necesitás avisarnos algo, escribinos al 249 449-5025.";
   $("rsvp-cerrado").textContent = txt;
   $("rsvp-form").hidden = true; $("rsvp-ok").hidden = true;
@@ -549,7 +549,7 @@ $("rsvp-form").addEventListener("submit", async e => {
     grupo.respuesta = res.respuesta;
     const van = personas.filter(p => p.va).map(p => p.nombre);
     $("rsvp-ok-txt").textContent = asiste
-      ? "Confirmaste a " + listaNatural(van) + ". ¡Nos vemos el 6 de febrero!"
+      ? (grupo.sinNombres ? "¡Gracias por confirmar!" : "Confirmaste a " + listaNatural(van) + ".") + " ¡Nos vemos el 6 de febrero!"
       : "Lamentamos que no puedan venir. Gracias por avisarnos.";
     $("rsvp-form").hidden = true; $("rsvp-ok").hidden = false;
   } catch (e2) {
