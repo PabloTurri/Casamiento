@@ -308,14 +308,9 @@ textarea{min-height:76px;resize:vertical}
       </div>
 
       <fieldset id="people-set">
-        <legend id="people-t">¿Quiénes van?</legend>
+        <legend>¿Quiénes van?</legend>
         <div id="people"></div>
       </fieldset>
-
-      <div>
-        <label for="msg">Mensaje para los novios (opcional)</label>
-        <textarea id="msg" maxlength="500" placeholder="Algo que quieras decirnos"></textarea>
-      </div>
 
       <p class="err" id="err" hidden></p>
       <div class="send">
@@ -489,9 +484,7 @@ function armarFormulario(){
   peopleEl.replaceChildren(...grupo.integrantes.map((n,i) => personRow(n, i, porNombre[n])));
   $("r-si").checked = !prev || prev.asiste;
   $("r-no").checked = !!prev && !prev.asiste;
-  $("msg").value = prev && prev.mensaje || "";
-  $("people-set").hidden = !$("r-si").checked;
-  $("people-t").textContent = grupo.sinNombres ? "Restricciones alimentarias" : "¿Quiénes van?";
+  $("people-set").hidden = !$("r-si").checked || !!grupo.sinNombres; // grupo sin integrantes: solo Sí / No
   if (prev){
     $("rsvp-previa").textContent = "Ya nos respondieron el " + prev.fecha + ". Si cambió algo, modificalo y volvé a enviar.";
     $("rsvp-previa").hidden = false;
@@ -537,7 +530,7 @@ async function cargarInvitacion(){
 }
 
 document.querySelectorAll('input[name="vienen"]').forEach(r => r.addEventListener("change", () => {
-  $("people-set").hidden = !$("r-si").checked;
+  $("people-set").hidden = !$("r-si").checked || !!grupo.sinNombres; // grupo sin integrantes: solo Sí / No
 }));
 
 $("rsvp-form").addEventListener("submit", async e => {
@@ -550,7 +543,7 @@ $("rsvp-form").addEventListener("submit", async e => {
   }
   const btn = $("rsvp-btn"); btn.disabled = true; btn.textContent = "Enviando…";
   try {
-    const res = await apiPost({ action: "rsvp", clave, asiste, personas, mensaje: $("msg").value.trim() });
+    const res = await apiPost({ action: "rsvp", clave, asiste, personas });
     if (!res.ok && res.error === "plazo_vencido"){ mostrarCerrado(); return; }
     if (!res.ok) throw new Error(res.error);
     grupo.respuesta = res.respuesta;
