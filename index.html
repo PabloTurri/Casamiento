@@ -518,7 +518,7 @@ async function cargarInvitacion(){
     const n = grupo.integrantes.length;
     $("inv-seats").textContent = n === 1 ? "1 lugar reservado" : n + " lugares reservados";
     $("inv-seats").hidden = !!grupo.sinNombres; // grupo sin integrantes cargados: no se cuentan lugares
-    $("inv-section").hidden = false;
+    $("inv-section").hidden = !!grupo.sinNombres; // grupo sin integrantes: no se muestra "Esta invitación es para"
     if (plazoVencido()){ mostrarCerrado(); return; }
     armarFormulario();
     $("rsvp-form").hidden = false;
