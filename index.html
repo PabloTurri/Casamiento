@@ -308,7 +308,7 @@ textarea{min-height:76px;resize:vertical}
       </div>
 
       <fieldset id="people-set">
-        <legend>¿Quiénes van?</legend>
+        <legend id="people-t">¿Quiénes van?</legend>
         <div id="people"></div>
       </fieldset>
 
@@ -462,6 +462,7 @@ function personRow(nombre, idx, previo){
   bSi.addEventListener("click", () => { va = true; pintar(); });
   bNo.addEventListener("click", () => { va = false; pintar(); });
   att.append(bSi, bNo);
+  if (grupo && grupo.sinNombres){ va = true; att.hidden = true; } // grupo sin integrantes: el "Sí, vamos" alcanza
   const diet = document.createElement("div");
   diet.className = "diet";
   const sel = document.createElement("select");
@@ -490,6 +491,7 @@ function armarFormulario(){
   $("r-no").checked = !!prev && !prev.asiste;
   $("msg").value = prev && prev.mensaje || "";
   $("people-set").hidden = !$("r-si").checked;
+  $("people-t").textContent = grupo.sinNombres ? "Restricciones alimentarias" : "¿Quiénes van?";
   if (prev){
     $("rsvp-previa").textContent = "Ya nos respondieron el " + prev.fecha + ". Si cambió algo, modificalo y volvé a enviar.";
     $("rsvp-previa").hidden = false;
@@ -522,6 +524,7 @@ async function cargarInvitacion(){
     $("inv-names").textContent = listaNatural(grupo.integrantes);
     const n = grupo.integrantes.length;
     $("inv-seats").textContent = n === 1 ? "1 lugar reservado" : n + " lugares reservados";
+    $("inv-seats").hidden = !!grupo.sinNombres; // grupo sin integrantes cargados: no se cuentan lugares
     $("inv-section").hidden = false;
     if (plazoVencido()){ mostrarCerrado(); return; }
     armarFormulario();

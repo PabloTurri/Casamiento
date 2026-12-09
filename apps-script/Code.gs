@@ -54,7 +54,7 @@ function generarLinks() {
   const usadas = new Set(datos.map(r => String(r[C.CLAVE])).filter(Boolean));
   let nuevos = 0, limpiados = 0;
   datos.forEach((r, i) => {
-    if (!String(r[C.INTEG]).trim()) return;
+    if (!String(r[C.INTEG]).trim() && !String(r[C.GRUPO]).trim()) return;
     if (!r[C.CLAVE]) {
       let k;
       do { k = claveAleatoria(); } while (usadas.has(k));
@@ -94,8 +94,10 @@ function json(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
+// Si no se cargan integrantes, el grupo entero cuenta como uno solo (una persona confirma por todos)
 function integrantesDe(fila) {
-  return String(fila[C.INTEG]).split(',').map(s => s.trim()).filter(Boolean);
+  const lista = String(fila[C.INTEG]).split(',').map(s => s.trim()).filter(Boolean);
+  return lista.length ? lista : [String(fila[C.GRUPO]).trim()].filter(Boolean);
 }
 
 function buscarFila(clave) {
@@ -115,7 +117,8 @@ function doGet(e) {
   const f = buscarFila(clave);
   if (!f) return json({ ok: false, error: 'no_encontrada' });
   const respuesta = f.valores[C.DATOS] ? respuestaDe(f.valores[C.DATOS], clave) : null;
-  return json({ ok: true, clave, grupo: f.valores[C.GRUPO], integrantes: integrantesDe(f.valores), respuesta });
+  const sinNombres = !String(f.valores[C.INTEG]).trim();
+  return json({ ok: true, clave, grupo: f.valores[C.GRUPO], integrantes: integrantesDe(f.valores), sinNombres, respuesta });
 }
 
 // POST {action:"rsvp"|"cancion", ...}
